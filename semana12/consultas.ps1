@@ -1,0 +1,27 @@
+<#
+.SYNOPSIS
+Seis consultas sobre datos.csv.
+
+.DESCRIPTION
+Filtra, proyecta, agrupa y agrega usando Where-Object, Select-Object,
+Sort-Object, Group-Object y Measure-Object.
+Autor: Marvin Atahuichi
+Fecha: 2026-02-15
+Uso: pwsh ./consultas.ps1 [-Csv <ruta>]
+#>
+
+param(
+    [string]$Csv = "./datos.csv"
+)
+
+$datos = Import-Csv $Csv | ForEach-Object {
+    [PSCustomObject]@{
+        Id        = [int]$_.Id
+        Nombre    = $_.Nombre
+        Categoria = $_.Categoria
+        Valor     = [int]$_.Valor
+    }
+}
+
+Write-Output "=== Filas leidas: $($datos.Count) ==="
+Write-Output ""
