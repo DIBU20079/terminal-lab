@@ -33,3 +33,15 @@ function Get-SobreUmbral {
 function Get-ConColumnaCalculada {
     $datos | Select-Object Nombre, Valor, @{ Name = 'Doble'; Expression = { $_.Valor * 2 } }
 }
+
+function Get-ResumenPorCategoria {
+    $datos | Group-Object Categoria | Select-Object `
+        @{ Name = 'Categoria'; Expression = { $_.Name } },
+        Count,
+        @{ Name = 'Total';     Expression = { ($_.Group | Measure-Object Valor -Sum).Sum } },
+        @{ Name = 'Promedio';  Expression = { [math]::Round(($_.Group | Measure-Object Valor -Average).Average, 1) } }
+}
+
+function Get-DosCondiciones {
+    $datos | Where-Object { $_.Valor -gt 50 -and $_.Categoria -eq 'A' }
+}
