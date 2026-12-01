@@ -43,7 +43,7 @@ spool          5/16/2026 9:31:55 AM
 
 Name Length LastWriteTime
 ---- ------ -------------
-DIBU        12/1/2026 2:07:06 PM
+DIBU        12/1/2026 2:08:24 PM
 
 
 --------------------------------------------------
@@ -73,10 +73,10 @@ apt-sortpkgs          39240 6/24/2025 1:02:46 PM
 Name                                                                           Length LastWriteTime
 ----                                                                           ------ -------------
 systemd-private-73619c30205545cbaaccdfa088b0851e-systemd-logind.service-N4xTb4        12/1/2026 1:57:19 PM
-clr-debug-pipe-7058-59291-in                                                   0      12/1/2026 2:07:07 PM
-clr-debug-pipe-7058-59291-out                                                  0      12/1/2026 2:07:07 PM
-CoreFxPipe_PSHost.DD81BEC6.7058.None.pwsh                                      0      12/1/2026 2:07:07 PM
-dotnet-diagnostic-7058-59291-socket                                            0      12/1/2026 2:07:07 PM
+clr-debug-pipe-7177-67038-in                                                   0      12/1/2026 2:08:24 PM
+clr-debug-pipe-7177-67038-out                                                  0      12/1/2026 2:08:24 PM
+CoreFxPipe_PSHost.DD81BEF5.7177.None.pwsh                                      0      12/1/2026 2:08:24 PM
+dotnet-diagnostic-7177-67038-socket                                            0      12/1/2026 2:08:24 PM
 
 
 --------------------------------------------------
@@ -92,10 +92,10 @@ Name Length LastWriteTime
 140         12/1/2026 1:57:19 PM
 176         12/1/2026 1:57:19 PM
 177         12/1/2026 1:57:19 PM
-183         12/1/2026 2:07:08 PM
-184         12/1/2026 2:07:08 PM
-185         12/1/2026 1:57:20 PM
 186         12/1/2026 1:57:20 PM
+196         12/1/2026 1:57:20 PM
+198         12/1/2026 1:57:20 PM
+2           12/1/2026 1:57:18 PM
 
 
 --------------------------------------------------
