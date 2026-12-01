@@ -45,3 +45,22 @@ $registros |
     Sort-Object Name |
     Select-Object Name, Count |
     Format-Table -AutoSize | Out-String | Write-Output
+
+Write-Output "=== Peticiones con error 500 ==="
+$registros |
+    Where-Object Estado -eq 500 |
+    Select-Object Hora, IP, Recurso |
+    Format-Table -AutoSize | Out-String | Write-Output
+
+Write-Output "=== Hora pico ==="
+$registros |
+    Group-Object Hora |
+    Sort-Object Count -Descending |
+    Select-Object -First 1 Name, Count |
+    Format-Table -AutoSize | Out-String | Write-Output
+
+Write-Output "=== Trafico total ==="
+$trafico = $registros | Measure-Object Bytes -Sum -Average -Maximum
+Write-Output "Total bytes: $($trafico.Sum)"
+Write-Output "Promedio bytes: $([math]::Round($trafico.Average, 2))"
+Write-Output "Maximo bytes: $($trafico.Maximum)"
