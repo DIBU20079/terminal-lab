@@ -25,3 +25,11 @@ $datos = Import-Csv $Csv | ForEach-Object {
 
 Write-Output "=== Filas leidas: $($datos.Count) ==="
 Write-Output ""
+
+function Get-SobreUmbral {
+    $datos | Where-Object Valor -gt 100 | Sort-Object Valor -Descending
+}
+
+function Get-ConColumnaCalculada {
+    $datos | Select-Object Nombre, Valor, @{ Name = 'Doble'; Expression = { $_.Valor * 2 } }
+}
