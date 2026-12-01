@@ -1,0 +1,123 @@
+Exploracion del sistema PowerShell
+
+=== /etc ===
+/etc guarda la configuracion del sistema en texto plano.
+
+Name                Length LastWriteTime
+----                ------ -------------
+alternatives               5/16/2026 9:32:00 AM
+apt                        5/16/2026 9:31:56 AM
+bash_completion.d          10/25/2026 1:08:14 PM
+binfmt.d                   4/13/2026 3:38:05 PM
+ca-certificates            5/16/2026 9:31:59 AM
+credstore                  4/13/2026 3:38:05 PM
+credstore.encrypted        4/13/2026 3:38:05 PM
+cron.d                     5/16/2026 9:32:00 AM
+cron.daily                 5/16/2026 9:32:01 AM
+cron.hourly                5/16/2026 9:31:56 AM
+
+
+--------------------------------------------------
+
+=== /var ===
+/var guarda datos que cambian: registros, colas y caches.
+
+Name    Length LastWriteTime
+----    ------ -------------
+backups        10/31/2026 10:13:22 AM
+cache          5/16/2026 9:31:55 AM
+lib            10/25/2026 1:21:18 PM
+local          5/8/2026 12:10:00 PM
+lock           5/16/2026 9:31:51 AM
+log            11/1/2026 12:37:32 PM
+mail           5/16/2026 9:31:51 AM
+opt            5/16/2026 9:31:51 AM
+run            5/16/2026 9:31:51 AM
+spool          5/16/2026 9:31:55 AM
+
+
+--------------------------------------------------
+
+=== /home ===
+/home contiene un subdirectorio por usuario.
+
+Name Length LastWriteTime
+---- ------ -------------
+DIBU        12/1/2026 2:07:06 PM
+
+
+--------------------------------------------------
+
+=== /bin ===
+/bin contiene los programas esenciales del sistema.
+
+Name                 Length LastWriteTime
+----                 ------ -------------
+[                     55720 6/4/2025 11:14:05 AM
+apt                   18752 6/24/2025 1:02:46 PM
+apt-cache             92552 6/24/2025 1:02:46 PM
+apt-cdrom             27016 6/24/2025 1:02:46 PM
+apt-config            31040 6/24/2025 1:02:46 PM
+apt-extracttemplates     29 6/24/2025 1:02:46 PM
+apt-ftparchive       301456 6/24/2025 1:02:46 PM
+apt-get               59784 6/24/2025 1:02:46 PM
+apt-mark              63880 6/24/2025 1:02:46 PM
+apt-sortpkgs          39240 6/24/2025 1:02:46 PM
+
+
+--------------------------------------------------
+
+=== /tmp ===
+/tmp contiene archivos temporales que se borran al reiniciar.
+
+Name                                                                           Length LastWriteTime
+----                                                                           ------ -------------
+systemd-private-73619c30205545cbaaccdfa088b0851e-systemd-logind.service-N4xTb4        12/1/2026 1:57:19 PM
+clr-debug-pipe-7058-59291-in                                                   0      12/1/2026 2:07:07 PM
+clr-debug-pipe-7058-59291-out                                                  0      12/1/2026 2:07:07 PM
+CoreFxPipe_PSHost.DD81BEC6.7058.None.pwsh                                      0      12/1/2026 2:07:07 PM
+dotnet-diagnostic-7058-59291-socket                                            0      12/1/2026 2:07:07 PM
+
+
+--------------------------------------------------
+
+=== /proc ===
+/proc es virtual: el kernel genera su contenido al leerlo.
+
+Name Length LastWriteTime
+---- ------ -------------
+1           12/1/2026 1:57:18 PM
+132         12/1/2026 1:57:19 PM
+135         12/1/2026 1:57:19 PM
+140         12/1/2026 1:57:19 PM
+176         12/1/2026 1:57:19 PM
+177         12/1/2026 1:57:19 PM
+183         12/1/2026 2:07:08 PM
+184         12/1/2026 2:07:08 PM
+185         12/1/2026 1:57:20 PM
+186         12/1/2026 1:57:20 PM
+
+
+--------------------------------------------------
+
+=== Descubrimiento ===
+Cmdlets con el sustantivo Item:
+[31;1mGet-Command: [0m/home/DIBU/terminal-lab/semana10/explorar-sistema.ps1:46
+[36;1mLine |[0m
+[36;1m[36;1m  46 | [0m [36;1mGet-Command -Noun Item -CommandType Cmdlet[0m |
+[36;1m     | [31;1m ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[36;1m[31;1m[31;1m[36;1m     | [31;1mParameter set cannot be resolved using the specified named parameters. One or more parameters issued cannot be[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m     | [31;1mused together or an insufficient number of parameters were provided.[0m
+[36;1m[31;1m[31;1m[36;1m[31;1m[36;1m[31;1m[0m
+Sintesis de la ayuda de Get-ChildItem:
+
+Name     : Get-ChildItem
+Synopsis : 
+           Get-ChildItem [[-Path] <string[]>] [[-Filter] <string>] [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Depth <uint>] [-Force] [-Name] [-Attributes <FlagsExpression[FileAttributes]>] [-FollowSymlink] [-Directory] [-File] [-Hidden] [-ReadOnly] [-System] [<CommonParameters>]
+           
+           Get-ChildItem [[-Filter] <string>] -LiteralPath <string[]> [-Include <string[]>] [-Exclude <string[]>] [-Recurse] [-Depth <uint>] [-Force] [-Name] [-Attributes <FlagsExpression[FileAttributes]>] [-FollowSymlink] [-Directory] [-File] [-Hidden] [-ReadOnly] [-System] [<CommonParameters>]
+           
+
+
+Cantidad de elementos en /etc: 125
+Exploracion completada.
