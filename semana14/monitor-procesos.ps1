@@ -23,3 +23,12 @@ $procs = Get-Process | Select-Object `
 Write-Output "=== $Top procesos con mas memoria ==="
 $procs | Sort-Object MemMB -Descending | Select-Object -First $Top |
     Format-Table -AutoSize | Out-String | Write-Output
+
+Write-Output "=== Proceso con mas memoria ==="
+$procs | Sort-Object MemMB -Descending | Select-Object -First 1 |
+    Format-Table -AutoSize | Out-String | Write-Output
+
+Write-Output "=== Programas con mas instancias ==="
+$procs | Group-Object ProcessName | Sort-Object Count -Descending |
+    Select-Object -First $Top Count, Name |
+    Format-Table -AutoSize | Out-String | Write-Output
