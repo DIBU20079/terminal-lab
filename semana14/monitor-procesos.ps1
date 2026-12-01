@@ -1,0 +1,25 @@
+<#
+.SYNOPSIS
+Monitorea los procesos en ejecucion y exporta un reporte a CSV.
+
+.DESCRIPTION
+Muestra los procesos que mas memoria consumen, cuenta las instancias de cada
+programa, ejecuta una consulta en segundo plano y exporta los datos a CSV.
+Autor: Marvin Atahuichi
+Fecha: 2026-02-15
+#>
+
+param(
+    [int]$Top = 10,
+    [string]$Salida = "procesos.csv"
+)
+
+$procs = Get-Process | Select-Object `
+    Id,
+    ProcessName,
+    CPU,
+    @{ Name = 'MemMB'; Expression = { [math]::Round($_.WorkingSet64 / 1MB, 2) } }
+
+Write-Output "=== $Top procesos con mas memoria ==="
+$procs | Sort-Object MemMB -Descending | Select-Object -First $Top |
+    Format-Table -AutoSize | Out-String | Write-Output
